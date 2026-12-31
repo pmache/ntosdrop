@@ -26,6 +26,17 @@ Tekst programu trafia na standardowe wyjście, a komunikaty `xbeload:` na wyjśc
 błędów. Kody wyjścia: 2 to uszkodzony plik, 3 to brakująca funkcja, 4 to awaria
 programu.
 
+## Kompilacja jądra NTOSDrop
+
+    ./build-kernel.sh katalog-wyjściowy
+
+Skrypt kompiluje kopię drzewa starym kompilatorem z `tools/x86` pod Wine, bez
+zmian w kodzie, i nadaje jej własny znacznik wersji. Jądro startowało w QEMU na
+jednym procesorze ze sterownikami ReactOS 0.4.14, z `halacpim.dll`
+i `halmacpi.dll`, aż do ładowania rejestru. Przy dwóch procesorach kończyło
+błędem STOP 0x0A, a przyczyna nie jest wyjaśniona. Na Windows Server 2003 SP1
+nie było jeszcze uruchamiane.
+
 ## Jak to działa
 
 1. `xbeload.exe` jest zlinkowany pod adres 0x10000 i zajmuje 64 MB, więc NT
