@@ -1,0 +1,6 @@
+; C functions exported by ntdll.dll that MinGW's own import library leaves out.
+LIBRARY ntdll.dll
+EXPORTS
+    _vsnprintf
+    memcpy
+    memset
